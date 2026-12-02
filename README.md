@@ -1,78 +1,69 @@
-SuburbIQ 📍
-AI-Powered Franchise Site Intelligence — Data-driven decisions before the lease is signed.
+# SuburbIQ
 
-SuburbIQ is a high-performance geospatial intelligence platform that helps franchise development managers and retail investors find the optimal Sydney suburb for expansion. By synthesizing 311,266 POIs with real-time LLM-driven market analysis, SuburbIQ identifies "Franchise Twins" and underserved commercial gaps.
+**Franchise site intelligence for Sydney: data-driven decisions before the lease is signed.**
 
-v3.0!! (more like 2.5) so after getting our technicals, data, features, etc... right we have come to the realization that if our app wants to sell to real people and make an impact on them our need to be able to assist and cater to the user's needs and interest, thats why we decided to add a FAQ tab and REVAMP THE WHOLE UI OF OUR WEBSITE >:)
+SuburbIQ helps franchise development managers and retail investors decide which Sydney suburb to expand into. Pick a suburb and a business category, and it scores the location using 311,266 points of interest from Foursquare's open places dataset, maps every competitor, and lets you question the numbers through a built-in AI analyst.
 
-🌟 New in v2.0 (The Intelligence Update)
-🤖 Integrated AI Co-Pilot (Powered by Llama 3)
-We have moved beyond static charts. SuburbIQ now features an embedded AI Market Analyst that provides real-time, context-aware consultations.
+Built for the [SUDATA](https://www.sudata.com.au/) Data-Hack 2026 (Theme 2: Foursquare Location Data) at the University of Sydney.
 
-Contextual Reasoning: The AI automatically ingests live dashboard metrics (Saturation, Foot Traffic, Category Gaps) to provide bespoke risk assessments.
+## Features
 
-Natural Language Queries: Users can ask complex questions like "Is the foot traffic here strong enough to offset the high competition?" and receive data-backed responses.
+- **Saturation score (0–100):** competitor density per km², normalised against Sydney's 95th percentile.
+- **Opportunity score (0–100):** a weighted metric of saturation (60%), anchor strength (25%) and category gaps (15%).
+- **Competitor map:** every competing business plotted, with separate markers for corporate chains and independents.
+- **Anchor business analysis:** counts of foot-traffic generators (offices, transport, hospitals, schools) to validate demand.
+- **Category gaps:** retail categories that are undersupplied in the suburb compared with Sydney averages.
+- **Suburb comparison:** two suburbs side by side with synchronised maps and benchmarks.
+- **AI co-pilot:** a chat analyst (Llama 3.3 70B on Groq) that reads the live dashboard metrics and answers questions such as "Is the foot traffic here strong enough to offset the competition?", ending in a go / no-go verdict.
+- **PDF export:** download the analysis as a report.
+- **Cascading filters:** the category list only shows categories with data for the selected suburb, so there are no empty screens.
 
-Executive Summaries: Generates instant Go/No-Go verdicts for board-level presentations.
+## Tech stack
 
-🚫 Zero-State UX (Cascading Data Filters)
-To provide a premium enterprise experience, we implemented Dependent Cascading Dropdowns.
+| Layer | Technology |
+|---|---|
+| AI analyst | Groq (Llama 3.3 70B) |
+| Data processing | Polars, PyArrow |
+| Geospatial | GeoPandas, Shapely (point-in-polygon joins) |
+| Storage | SQLite with pre-aggregated statistics |
+| Frontend | Streamlit with custom CSS |
+| Visualisation | Folium, Plotly |
 
-The UI dynamically filters business categories based on the selected suburb.
+## Getting started
 
-Outcome: Users never encounter "No Data" screens. The platform only surfaces categories with actionable competitive intelligence.
-
-🚀 Core Features
-Saturation Score (0–100): Competitor density normalized against Sydney's 95th percentile, area-adjusted per km 
-2
- .
-
-Opportunity Score (0–100): A proprietary weighted metric: Saturation (60%) + Anchor Strength (25%) + Category Gaps (15%).
-
-Interactive Competitor Mapping: Every competing business plotted with specialized markers for Corporate Chains vs. Independents.
-
-Anchor Business Analysis: Real-time counts of foot-traffic generators (Offices, Transport, Hospitals, Schools) to validate demand.
-
-Category Gap Insights: Identifies undersupplied retail categories compared to Sydney's regional averages.
-
-Side-by-Side Comparison: Head-to-head analysis of two suburbs with synchronized maps and competitive benchmarks.
-
-🛠️ Technical Stack
-Layer	Technology
-Intelligence	Groq (Llama-3.3-70B) — Sub-second AI inference
-Data Processing	Polars + PyArrow — High-speed Parquet ingestion
-Geospatial	GeoPandas + Shapely — Point-in-polygon spatial joins
-Storage	SQLite — Pre-aggregated stats for ms query speeds
-Frontend	Streamlit — Custom CSS & Chat-native UI
-Visualization	Folium & Plotly — Interactive mapping and analytics
-📈 Commercial Case & TAM
-Site selection is a high-stakes capital expenditure. A single bad location can cost a franchise $200K–$2M. SuburbIQ targets the self-serve, mid-market tier:
-
-Target Customers: Franchise Development Managers, Commercial Property Developers, and SMBs.
-
-Monetization: SaaS model at $299/month per brand.
-
-Market Opportunity: 1,300+ franchise systems in Australia alone.
-
-🏗️ Deployment & Setup
-Clone & Install:
-
-Bash
+```bash
 git clone https://github.com/nova6709/suburbiq.git
 cd suburbiq
 pip install -r requirements.txt
-API Configuration:
-Create .streamlit/secrets.toml:
+```
 
-Ini, TOML
+The AI co-pilot needs a [Groq API key](https://console.groq.com/). Create `.streamlit/secrets.toml`:
+
+```toml
 GROQ_API_KEY = "your_groq_key_here"
-Run:
+```
 
-Bash
+Then run the app:
+
+```bash
 streamlit run app/app.py
+```
 
-final notes - big thank you to vanco and yu chien for joining my team and helping me with the slides, pitching and features for the hackathon project, another big thanks to comm-stem and sudata for organizing such a cool event for everyone - truely a learning experience, i never had so much fun locking in and building ever before lmao this will be my first hackathon of many many more in the future! final big thank you for nadh on discord for helping me with the team allocations too :). I hope you guys have more successful events in the future :) <3
--nova
+On first run the app downloads the pre-built SQLite database into `data/`. Everything except the AI co-pilot works without an API key.
 
-Built for the SUDATA Data-Hack 2026 Theme 2: Foursquare Location Data · University of Sydney
+## Project structure
 
+```
+app/app.py          Streamlit app: scoring, maps, comparison, AI co-pilot, PDF export
+.streamlit/         Theme configuration
+DEMO_SCRIPT.md      Walkthrough used for the hackathon demo
+requirements.txt    Python dependencies
+```
+
+## Commercial case
+
+Site selection is a high-stakes decision: one bad location can cost a franchise $200K–$2M. SuburbIQ targets the self-serve mid-market (franchise development managers, commercial property developers and small businesses) as a subscription product, in a market of 1,300+ franchise systems in Australia.
+
+## Acknowledgements
+
+Thanks to my teammates Vanco and Yu Chien for their work on the features, slides and pitch, and to COMM-STEM and SUDATA for organising the hackathon.
